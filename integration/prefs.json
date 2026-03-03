@@ -1,0 +1,56 @@
+# Fun Police - Configuration
+# Modes: verbose, moderate, background, off
+
+{
+  "mode": "verbose",
+  "enabled": true,
+  "paranoia_level": 3,
+  "last_updated": "2026-03-03T17:09:00Z",
+  
+  "modes": {
+    "verbose": {
+      "description": "Every action analyzed and explained in detail",
+      "show_all_actions": true,
+      "show_reasoning": true,
+      "alert_levels": [1, 2, 3, 4, 5]
+    },
+    "moderate": {
+      "description": "Warnings on risky operations only",
+      "show_all_actions": false,
+      "show_reasoning": false,
+      "alert_levels": [3, 4, 5]
+    },
+    "background": {
+      "description": "Silent monitoring, alerts on critical only",
+      "show_all_actions": false,
+      "show_reasoning": false,
+      "alert_levels": [4, 5]
+    },
+    "off": {
+      "description": "Completely disabled",
+      "show_all_actions": false,
+      "show_reasoning": false,
+      "alert_levels": []
+    }
+  },
+  
+  "trusted_commands": [
+    "git", "docker", "python", "node", "npm", 
+    "curl", "cat", "ls", "cd", "pwd", "mkdir", "touch",
+    "grep", "awk", "sed", "find", "tar", "zip", "unzip"
+  ],
+  
+  "trusted_paths": [
+    "/home/tyler/.openclaw/workspace",
+    "/home/tyler/Desktop"
+  ],
+  
+  "user_decisions": [],
+  
+  "stats": {
+    "total_actions": 0,
+    "warnings_issued": 0,
+    "commands_approved": 0,
+    "commands_blocked": 0
+  }
+}

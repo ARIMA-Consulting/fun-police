@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Fun Police CLI - Enable/Disable/Manage Fun Police"""
+
+import json
+import os
+import sys
+from datetime import datetime
+
+PREFS_FILE = os.path.expanduser("~/.openclaw/workspace/fun-police/integration/prefs.json")
+
+def load_prefs():
+    if os.path.exists(PREFS_FILE):
+        with open(PREFS_FILE, 'r') as f:
+            return json.load(f)
+    return {"enabled": False, "paranoia_level": 3}
+
+def save_prefs(prefs):
+    os.makedirs(os.path.dirname(PREFS_FILE), exist_ok=True)
+    prefs["last_updated"] = datetime.utcnow().isoformat() + "Z"
+    with open(PREFS_FILE, 'w') as f:
+        json.dump(prefs, f, indent=2)
+
+def cmd_on(prefs):
+    prefs["enabled"] = True
+    save_prefs(prefs)
+    print("✅ Fun Police ENABLED")
+    print(f"   Paranoia Level: {prefs['paranoia_level']}")
+    return prefs
+
+def cmd_off(prefs):
+    prefs["enabled"] = False
+    save_prefs(prefs)
+    print("❌ Fun Police DISABLED")
+    print("   Type /funpolice on to re-enable")
+    return prefs
+
+def cmd_status(prefs):
+    if prefs["enabled"]:
+        print("🛡️  Fun Police: ENABLED")
+    else:
+        print("🛡️  Fun Police: DISABLED")
+    print(f"   Paranoia Level: {prefs['paranoia_level']}")
+    print(f"   Last Updated: {prefs.get('last_updated', 'Never')}")
+    print(f"   Trusted Commands: {len(prefs.get('trusted_commands', []))}")
+    print(f"   Decisions Made: {len(prefs.get('user_decisions', []))}")
+    return prefs
+
+def cmd_level(prefs, level):
+    try:
+        level = int(level)
+        if level < 1 or level > 5:
+            print("❌ Level must be 1-5")
+            return prefs
+        prefs["paranoia_level"] = level
+        save_prefs(prefs)
+        print(f"✅ Paranoia Level set to {level}")
+    except ValueError:
+        print("❌ Usage: /funpolice level [1-5]")
+    return prefs
+
+def cmd_reset(prefs):
+    prefs["trusted_commands"] = []
+    prefs["trusted_paths"] = []
+    prefs["user_decisions"] = []
+    prefs["stats"] = {"total_warnings": 0, "warnings_ignored": 0, "commands_approved": 0, "commands_blocked": 0}
+    save_prefs(prefs)
+    print("✅ Fun Police preferences reset")
+    return prefs
+
+def cmd_log(prefs):
+    decisions = prefs.get("user_decisions", [])
+    if not decisions:
+        print("📋 No recent activity")
+        return prefs
+    print("📋 Recent Activity:")
+    for d in decisions[-10:]:
+        print(f"   {d.get('timestamp', '?')}: {d.get('pattern', '?')} → {d.get('decision', '?')}")
+    return prefs
+
+def main():
+    prefs = load_prefs()
+    
+    if len(sys.argv) < 2:
+        cmd_status(prefs)
+        return
+    
+    cmd = sys.argv[1].lower()
+    
+    if cmd == "on":
+        cmd_on(prefs)
+    elif cmd == "off":
+        cmd_off(prefs)
+    elif cmd == "status":
+        cmd_status(prefs)
+    elif cmd == "level":
+        level = sys.argv[2] if len(sys.argv) > 2 else str(prefs["paranoia_level"])
+        cmd_level(prefs, level)
+    elif cmd == "reset":
+        cmd_reset(prefs)
+    elif cmd == "log":
+        cmd_log(prefs)
+    else:
+        print("Usage: funpolice [on|off|status|level|reset|log]")
+        print("")
+        print("Commands:")
+        print("  on              Enable Fun Police")
+        print("  off             Disable Fun Police")
+        print("  status          Show current config")
+        print("  level [1-5]     Set paranoia level")
+        print("  reset           Clear learned preferences")
+        print("  log             Show recent activity")
+
+if __name__ == "__main__":
+    main()

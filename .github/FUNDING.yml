@@ -1,0 +1,15 @@
+# GitHub Sponsors & Funding Links
+# This file enables the "Sponsor" button on GitHub
+
+github:
+  - treepeekerfoods  # Replace with actual username
+
+patreon: treepeekerfoods  # Replace after creating
+
+koifi: treepeekerfoods  # Replace after creating at ko-fi.com
+
+custom:
+  - url: https://ko-fi.com/treepeekerfoods
+    label: "Ko-fi"
+  - url: https://github.com/sponsors/treepeekerfoods
+    label: "GitHub Sponsors"
