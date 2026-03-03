@@ -2,14 +2,14 @@
 # This file enables the "Sponsor" button on GitHub
 
 github:
-  - treepeekerfoods  # Replace with actual username
+  - arima-consulting  # Your GitHub Sponsors (pending approval)
 
-patreon: treepeekerfoods  # Replace after creating
+# Add Ko-fi after approval:
+# ko-fi: arima-consulting
 
-koifi: treepeekerfoods  # Replace after creating at ko-fi.com
-
+# Custom links - update these after accounts are ready:
 custom:
-  - url: https://ko-fi.com/treepeekerfoods
+  - url: https://ko-fi.com/arima-consulting
     label: "Ko-fi"
-  - url: https://github.com/sponsors/treepeekerfoods
+  - url: https://github.com/sponsors/arima-consulting
     label: "GitHub Sponsors"
